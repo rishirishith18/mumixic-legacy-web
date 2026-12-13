@@ -122,5 +122,43 @@
     }, false);
   }
 
+  function updateVisitorCount() {
+    var countEl = document.getElementById("visitor-count");
+    if (!countEl || typeof XMLHttpRequest === "undefined") return;
+    var alreadyCounted = false;
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem("mc_visitor_counted")) {
+        alreadyCounted = true;
+      }
+    } catch (storageErr) {}
+
+    var endpoint = alreadyCounted
+      ? "https://countapi.mileshilliard.com/api/v1/get/mumixic-legacy-vercel-app"
+      : "https://countapi.mileshilliard.com/api/v1/hit/mumixic-legacy-vercel-app";
+
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", endpoint, true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4 || xhr.status !== 200) return;
+        try {
+          var data = JSON.parse(xhr.responseText);
+          if (data && typeof data.value !== "undefined" && data.value !== null) {
+            countEl.innerHTML = String(data.value);
+            if (!alreadyCounted) {
+              try {
+                if (window.sessionStorage) {
+                  window.sessionStorage.setItem("mc_visitor_counted", "1");
+                }
+              } catch (saveErr) {}
+            }
+          }
+        } catch (parseErr) {}
+      };
+      xhr.send(null);
+    } catch (netErr) {}
+  }
+
   refreshGitHubReleaseInfo();
+  updateVisitorCount();
 })();

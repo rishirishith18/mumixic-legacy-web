@@ -817,6 +817,27 @@ a {
   text-decoration: underline;
 }
 
+.visitor-wrap {
+  margin-top: 12px;
+}
+
+.visitor-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #2e2e36;
+  -webkit-border-radius: 14px;
+  border-radius: 14px;
+  background-color: #111115;
+  color: #a8a8b2;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.visitor-pill #visitor-count {
+  color: #ffffff;
+  font-weight: 500;
+}
+
 /* Mobile / iPod touch 320px-568px responsiveness */
 @media only screen and (max-width: 640px) {
   .brand-title {
