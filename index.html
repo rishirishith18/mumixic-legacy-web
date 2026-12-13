@@ -259,19 +259,24 @@
       </div>
       <div class="compat-list">
         <div class="compat-row">
-          <div class="compat-badge">iOS 9.0 - 10.3.4</div>
-          <div class="compat-desc">Full native TLS streaming, background playback, lock screen controls, and direct playback on iPod touch 5, iPhone 4S/5/5c, and iPad 2/3/4/mini.</div>
+          <div class="compat-head">
+            <span class="compat-badge">iOS 9.0 - 10.3.4</span>
+            <span class="compat-status compat-status-ok">working currently</span>
+          </div>
+          <div class="compat-desc">Verified working currently on iOS 9 and iOS 10 with full native TLS streaming, background playback, lock screen controls, and direct playback on iPod touch 5, iPhone 4S/5/5c, and iPad 2/3/4/mini.</div>
         </div>
         <div class="compat-row">
-          <div class="compat-badge">iOS 7.0 - 8.x</div>
-          <div class="compat-desc">Native session networking, pull-to-refresh, and iPad popover support. Updated root CA certificates recommended for modern HTTPS servers.</div>
+          <div class="compat-head">
+            <span class="compat-badge">iOS 5.0 - 8.x</span>
+            <span class="compat-status compat-status-test">needs testing</span>
+          </div>
+          <div class="compat-desc">Built for iOS 5 through iOS 8 with compatible Mach-O entry, legacy networking, classic alert sheets, and remote controls, and currently needs testing on hardware. Updated root CA certificates or a TLS proxy may be required for modern HTTPS servers.</div>
         </div>
         <div class="compat-row">
-          <div class="compat-badge">iOS 5.0 - 6.x</div>
-          <div class="compat-desc">Compatible Mach-O entry, legacy HTTP networking, classic alert sheets, and remote controls. Requires updated root certificates or TLS proxy for modern HTTPS CDNs.</div>
-        </div>
-        <div class="compat-row">
-          <div class="compat-badge compat-dim">iOS 11.0+</div>
+          <div class="compat-head">
+            <span class="compat-badge compat-dim">iOS 11.0+</span>
+            <span class="compat-status compat-status-off">not supported</span>
+          </div>
           <div class="compat-desc">Not supported on iOS 11 and later because Apple removed execution support for 32-bit applications.</div>
         </div>
       </div>
