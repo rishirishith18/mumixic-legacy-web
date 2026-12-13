@@ -71,7 +71,7 @@
             if (txtEl) txtEl.innerHTML = "download ipa (" + data.tag_name.toLowerCase() + ")";
             if (metaEl && asset.size) {
               var kb = Math.round(asset.size / 1024);
-              metaEl.innerHTML = asset.name + " &middot; " + kb + " KB &middot; Universal armv7 &middot; iOS 5.0+";
+              metaEl.innerHTML = asset.name + " &middot; " + kb + " KB &middot; Universal armv7 &middot; Min iOS 9.0 working (iOS 5 - 8 needs testing)";
             }
           }
         } catch (parseErr) {}
