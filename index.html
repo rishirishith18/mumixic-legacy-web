@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Mumixic Legacy">
+  <meta name="description" content="Mumixic Legacy V1.0.0 - Native music client with YouTube Music, JioSaavn fallback, synced lyrics, and offline downloads for iOS 5.0 through 10.3.4.">
+  <title>mumixic legacy - V1.0.0 for iOS 5.0 - 10.3.4</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" type="text/css" href="/styles.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Top Brand + App Icon Header (mirrors MCHomeViewController) -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <img class="app-icon-img" src="/apple-touch-icon.png" width="54" height="54" alt="Mumixic Legacy Icon">
+        <div class="brand-stack">
+          <div class="brand-sub">mumixic</div>
+          <h1 class="brand-title">legacy</h1>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <span class="version-pill" id="version-badge">V1.0.0</span>
+        <a class="circle-icon-btn" href="https://github.com/rishirishith18/MumixicLegacy" title="GitHub Repository" aria-label="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="clear"></div>
+    </div>
+
+    <!-- Segmented Navigation Bar (mirrors UISegmentedControl white-on-black) -->
+    <div class="segmented-bar" id="nav-tabs">
+      <a class="seg-item seg-active" href="#overview" onclick="return mcSelectTab('overview', this);">overview</a>
+      <a class="seg-item" href="#features" onclick="return mcSelectTab('features', this);">features</a>
+      <a class="seg-item" href="#compatibility" onclick="return mcSelectTab('compatibility', this);">ios support</a>
+      <a class="seg-item" href="#notes" onclick="return mcSelectTab('notes', this);">v1.0.0 notes</a>
+    </div>
+
+    <!-- Hero Banner Card (mirrors Artist/Playlist edge-to-edge hero + bottom-left title + bottom-right circle button) -->
+    <div class="hero-card" id="overview">
+      <div class="hero-overlay">
+        <div class="hero-bg-art">
+          <img class="hero-watermark" src="/icon.png" width="120" height="120" alt="">
+        </div>
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div class="hero-text-col">
+            <div class="hero-kicker">native objective-c + uikit music player</div>
+            <h2 class="hero-title">stream music on classic ios</h2>
+            <p class="hero-sub">Built for 32-bit iPod touch, iPhone, and iPad devices running iOS 5.0 through iOS 10.3.4. Zero Swift runtime overhead, Metro-inspired UI, synced lyrics, offline downloads, and JioSaavn 320 kbps fallback.</p>
+          </div>
+          <div class="hero-cta-col">
+            <a class="pill-btn pill-btn-solid" id="primary-download-link" href="https://github.com/rishirishith18/MumixicLegacy/releases/download/V1.0.0/MumixicLegacy-V1.0.0.ipa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;">
+                <path d="M12 3v12"></path>
+                <path d="M7 10l5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              <span id="download-btn-text" style="vertical-align: middle;">download ipa (v1.0.0)</span>
+            </a>
+            <a class="pill-btn" href="https://github.com/rishirishith18/MumixicLegacy/releases/tag/V1.0.0">release page</a>
+            <a class="pill-btn" href="https://github.com/rishirishith18/MumixicLegacy">source code</a>
+            <div class="meta-caption" id="release-meta">MumixicLegacy-V1.0.0.ipa &middot; Universal armv7 &middot; iOS 5.0+</div>
+          </div>
+          <div class="clear"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive App UI Preview Section (mirrors Grid/List & Now Playing single mode cycle button) -->
+    <div class="section-block" id="preview-section">
+      <div class="section-header">
+        <h2 class="section-title">app interface</h2>
+        <div class="section-actions">
+          <button type="button" class="pill-mini" id="view-toggle-btn" onclick="mcToggleGridMode()">grid / list</button>
+          <button type="button" class="pill-mini" id="np-mode-btn" onclick="mcCycleNowPlayingMode()">mode: cover</button>
+        </div>
+        <div class="clear"></div>
+      </div>
+
+      <div class="preview-split">
+        <!-- Left: Home / Discovery Carousel or Grid Preview -->
+        <div class="preview-pane preview-pane-left">
+          <div class="pane-label">home &amp; discovery (<span id="layout-mode-label">grid</span>)</div>
+          <div id="home-preview-grid" class="tile-grid">
+            <div class="tile-card">
+              <div class="tile-art tile-art-1"></div>
+              <div class="tile-name">Quick Picks</div>
+              <div class="tile-sub">YouTube Music</div>
+            </div>
+            <div class="tile-card">
+              <div class="tile-art tile-art-2"></div>
+              <div class="tile-name">New Albums</div>
+              <div class="tile-sub">Explore Feed</div>
+            </div>
+            <div class="tile-card">
+              <div class="tile-art tile-art-3"></div>
+              <div class="tile-name">Favourites</div>
+              <div class="tile-sub">Starred Tracks</div>
+            </div>
+            <div class="tile-card">
+              <div class="tile-art tile-art-4"></div>
+              <div class="tile-name">Offline</div>
+              <div class="tile-sub">Saved AAC/M4A</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Now Playing Preview (Cover / Lyrics / Up Next) -->
+        <div class="preview-pane preview-pane-right">
+          <div class="pane-label">now playing preview (tap mode button above)</div>
+          <div class="np-mock" id="np-mock-box">
+            <div class="np-view" id="np-cover-view">
+              <img class="np-cover-art" src="/icon.png" width="108" height="108" alt="Album Cover">
+              <div class="np-track-title">Mumixic Legacy</div>
+              <div class="np-track-artist">Streaming AAC &amp; Lossless</div>
+            </div>
+            <div class="np-view np-hidden" id="np-lyrics-view">
+              <div class="lyric-line lyric-dim">Synced lyrics with live scroll</div>
+              <div class="lyric-line lyric-active">Tap any line to seek playback</div>
+              <div class="lyric-line lyric-dim">LRCLIB + YouTube Music fallback</div>
+            </div>
+            <div class="np-view np-hidden" id="np-queue-view">
+              <div class="queue-row queue-active">1. Playing Now &middot; Sequential Queue</div>
+              <div class="queue-row">2. Up Next &middot; Auto-Prewarmed</div>
+              <div class="queue-row">3. Radio Recommendations</div>
+            </div>
+            <div class="np-controls">
+              <span class="circle-ctrl">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path></svg>
+              </span>
+              <span class="circle-ctrl circle-ctrl-lg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"></path></svg>
+              </span>
+              <span class="circle-ctrl">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="clear"></div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="section-block" id="features">
+      <div class="section-header">
+        <h2 class="section-title">features</h2>
+      </div>
+      <div class="cards-grid">
+        <div class="info-card">
+          <div class="card-title">youtube music &amp; jiosaavn</div>
+          <p class="card-text">Streams audio directly from YouTube Music with automatic JioSaavn (up to 320 kbps AAC) fallback and pre-warmed stream transitions.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-title">synced &amp; plain lyrics</div>
+          <p class="card-text">Real-time synced lyrics with auto-scroll and tap-to-seek, accessible from one Cover/Lyrics/Up Next switcher or side-by-side in Landscape.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-title">offline downloads &amp; covers</div>
+          <p class="card-text">Download tracks for offline playback, star Favourites, build playlists, and set custom cover artwork from your Photos library.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-title">background &amp; earphone controls</div>
+          <p class="card-text">Continuous background audio with lock screen artwork, metadata display, and inline earphone Play/Pause, Next, and Previous toggles.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-title">google account &amp; privacy stats</div>
+          <p class="card-text">Connect your Google account in Settings with profile picture, name, and email badge, plus toggle Playback Codec Stats visibility anytime.</p>
+        </div>
+        <div class="info-card">
+          <div class="card-title">universal portrait &amp; landscape</div>
+          <p class="card-text">Responsive Metro UI with Grid and List views tailored for 3.5-inch, 4-inch, and 9.7-inch displays on iPod touch, iPhone, and iPad.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- iOS Version & Device Compatibility Section -->
+    <div class="section-block" id="compatibility">
+      <div class="section-header">
+        <h2 class="section-title">ios compatibility</h2>
+      </div>
+      <div class="compat-list">
+        <div class="compat-row">
+          <div class="compat-badge">iOS 9.0 - 10.3.4</div>
+          <div class="compat-desc">Full native TLS streaming, background playback, lock screen controls, and direct playback on iPod touch 5, iPhone 4S/5/5c, and iPad 2/3/4/mini.</div>
+        </div>
+        <div class="compat-row">
+          <div class="compat-badge">iOS 7.0 - 8.x</div>
+          <div class="compat-desc">Native session networking, pull-to-refresh, and iPad popover support. Updated root CA certificates recommended for modern HTTPS servers.</div>
+        </div>
+        <div class="compat-row">
+          <div class="compat-badge">iOS 5.0 - 6.x</div>
+          <div class="compat-desc">Compatible Mach-O entry, legacy HTTP networking, classic alert sheets, and remote controls. Requires updated root certificates or TLS proxy for modern HTTPS CDNs.</div>
+        </div>
+        <div class="compat-row">
+          <div class="compat-badge compat-dim">iOS 11.0+</div>
+          <div class="compat-desc">Not supported on iOS 11 and later because Apple removed execution support for 32-bit applications.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Release Notes & Install Guide -->
+    <div class="section-block" id="notes">
+      <div class="section-header">
+        <h2 class="section-title">v1.0.0 release &amp; install</h2>
+      </div>
+      <div class="info-panel">
+        <ul class="bullet-list">
+          <li><strong>Current Version:</strong> V1.0.0 (Universal 32-bit, minimum iOS 5.0, iPhone + iPod touch + iPad)</li>
+          <li><strong>Jailbroken Install:</strong> Install AppSync Unified from Cydia, download the IPA directly using Mobile Safari, and install with Filza, iFile, or IPA Installer.</li>
+          <li><strong>Sideload Install:</strong> Download the IPA from GitHub Releases and install via Sideloadly or 3uTools from macOS or Windows.</li>
+          <li><strong>TLS Tip for iOS 5 - 8:</strong> Install updated root certificates on older firmware if HTTPS audio streams fail SSL verification.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Stacked MiniPlayer Footer + Disclaimer & MIT License (mirrors MCMainTabBarController stacked card) -->
+    <div class="mini-stack-wrap">
+      <div class="mini-card-back-2"></div>
+      <div class="mini-card-back-1"></div>
+      <div class="mini-card">
+        <img class="mini-art" src="/apple-touch-icon.png" width="40" height="40" alt="Mumixic">
+        <div class="mini-info">
+          <div class="mini-title">Mumixic Legacy V1.0.0</div>
+          <div class="mini-artist">Universal IPA &middot; MIT License</div>
+        </div>
+        <a class="mini-dl-btn" href="https://github.com/rishirishith18/MumixicLegacy/releases/download/V1.0.0/MumixicLegacy-V1.0.0.ipa" title="Download V1.0.0 IPA">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path>
+            <path d="M7 10l5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+        </a>
+        <div class="clear"></div>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p><strong>No Affiliation Disclaimer:</strong> Mumixic Legacy is an independent open-source project. It is not affiliated with, endorsed by, or connected to YouTube, Google, JioSaavn, LRCLIB, Microsoft, or Apple Inc. All trademarks belong to their respective owners.</p>
+      <p>Licensed under the <a href="https://github.com/rishirishith18/MumixicLegacy/blob/main/LICENSE">MIT License</a> &middot; <a href="https://github.com/rishirishith18/MumixicLegacy">github.com/rishirishith18/MumixicLegacy</a></p>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="/app.js"></script>
+</body>
+</html>
