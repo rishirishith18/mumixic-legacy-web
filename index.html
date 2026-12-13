@@ -48,14 +48,14 @@
     <div class="hero-card" id="overview">
       <div class="hero-overlay">
         <div class="hero-bg-art">
-          <img class="hero-watermark" src="/icon.png" width="120" height="120" alt="">
+          <img class="hero-watermark" src="/icon.png" width="112" height="112" alt="">
         </div>
         <div class="hero-scrim"></div>
         <div class="hero-content">
           <div class="hero-text-col">
-            <div class="hero-kicker">native objective-c + uikit music player</div>
+            <div class="hero-kicker">native music player for classic ios</div>
             <h2 class="hero-title">stream music on classic ios</h2>
-            <p class="hero-sub">Built for 32-bit iPod touch, iPhone, and iPad devices running iOS 5.0 through iOS 10.3.4. Zero Swift runtime overhead, Metro-inspired UI, synced lyrics, offline downloads, and JioSaavn 320 kbps fallback.</p>
+            <p class="hero-sub">Built for 32-bit iPod touch, iPhone, and iPad devices running iOS 5.0 through iOS 10.3.4. Lightweight native performance, Metro-inspired UI, synced lyrics, offline downloads, and JioSaavn 320 kbps fallback.</p>
           </div>
           <div class="hero-cta-col">
             <a class="pill-btn pill-btn-solid" id="primary-download-link" href="https://github.com/rishirishith18/MumixicLegacy/releases/download/V1.0.0/MumixicLegacy-V1.0.0.ipa">
@@ -119,7 +119,7 @@
           <div class="pane-label">now playing preview (tap mode button above)</div>
           <div class="np-mock" id="np-mock-box">
             <div class="np-view" id="np-cover-view">
-              <img class="np-cover-art" src="/icon.png" width="108" height="108" alt="Album Cover">
+              <img class="np-cover-art" src="/icon.png" width="96" height="96" alt="Album Cover">
               <div class="np-track-title">Mumixic Legacy</div>
               <div class="np-track-artist">Streaming AAC &amp; Lossless</div>
             </div>
@@ -154,6 +154,7 @@
     <div class="section-block" id="features">
       <div class="section-header">
         <h2 class="section-title">features</h2>
+        <div class="clear"></div>
       </div>
       <div class="cards-grid">
         <div class="info-card">
@@ -181,12 +182,80 @@
           <p class="card-text">Responsive Metro UI with Grid and List views tailored for 3.5-inch, 4-inch, and 9.7-inch displays on iPod touch, iPhone, and iPad.</p>
         </div>
       </div>
+
+      <!-- Feature Screenshots Showcase -->
+      <div class="showcase-block">
+        <div class="showcase-header">
+          <h3 class="showcase-subtitle">feature screenshots</h3>
+          <span class="showcase-hint">tap any screenshot to enlarge</span>
+          <div class="clear"></div>
+        </div>
+
+        <div class="shot-card shot-card-wide">
+          <a class="shot-link" href="/images/screen-lyrics-landscape.jpg" onclick="return mcOpenShot(this, 'landscape synced lyrics');">
+            <img class="shot-img shot-img-wide" src="/images/screen-lyrics-landscape.jpg" width="1024" height="576" loading="lazy" alt="Landscape Now Playing screen showing album cover and synced LRCLIB lyrics side by side">
+          </a>
+          <div class="shot-meta">
+            <div class="shot-title">landscape synced lyrics</div>
+            <div class="shot-desc">Side-by-side album artwork and live auto-scrolling LRCLIB lyrics with tap-to-seek and full playback controls.</div>
+          </div>
+        </div>
+
+        <div class="shots-row">
+          <div class="shot-card shot-card-portrait">
+            <a class="shot-link" href="/images/screen-home.jpg" onclick="return mcOpenShot(this, 'home & discovery');">
+              <img class="shot-img" src="/images/screen-home.jpg" width="576" height="1024" loading="lazy" alt="Home screen showing recently played tracks, song mixes, mini player, and navigation bar">
+            </a>
+            <div class="shot-meta">
+              <div class="shot-title">home &amp; discovery</div>
+              <div class="shot-desc">Recently played &amp; song mixes with floating mini-player.</div>
+            </div>
+          </div>
+          <div class="shot-card shot-card-portrait">
+            <a class="shot-link" href="/images/screen-now-playing.jpg" onclick="return mcOpenShot(this, 'now playing');">
+              <img class="shot-img" src="/images/screen-now-playing.jpg" width="576" height="1024" loading="lazy" alt="Portrait Now Playing screen in cover mode with download button, favourite star, and controls">
+            </a>
+            <div class="shot-meta">
+              <div class="shot-title">now playing</div>
+              <div class="shot-desc">Cover switcher, one-tap download, favourites, and scrubber.</div>
+            </div>
+          </div>
+          <div class="shot-card shot-card-portrait">
+            <a class="shot-link" href="/images/screen-playlists.jpg" onclick="return mcOpenShot(this, 'playlists & offline');">
+              <img class="shot-img" src="/images/screen-playlists.jpg" width="576" height="1024" loading="lazy" alt="Playlists screen with my, community, and downloads tabs">
+            </a>
+            <div class="shot-meta">
+              <div class="shot-title">playlists &amp; offline</div>
+              <div class="shot-desc">My playlists, community charts, and offline downloads.</div>
+            </div>
+          </div>
+          <div class="shot-card shot-card-portrait">
+            <a class="shot-link" href="/images/screen-playlist-grid.jpg" onclick="return mcOpenShot(this, 'grid & list views');">
+              <img class="shot-img" src="/images/screen-playlist-grid.jpg" width="576" height="1024" loading="lazy" alt="Playlist detail screen displaying tracks in a two-column artwork grid">
+            </a>
+            <div class="shot-meta">
+              <div class="shot-title">grid &amp; list views</div>
+              <div class="shot-desc">Browse playlist tracks in clean 2-column artwork grids.</div>
+            </div>
+          </div>
+          <div class="shot-card shot-card-portrait">
+            <a class="shot-link" href="/images/screen-artist.jpg" onclick="return mcOpenShot(this, 'artist pages');">
+              <img class="shot-img" src="/images/screen-artist.jpg" width="576" height="1024" loading="lazy" alt="Artist page showing hero banner, shuffle and play buttons, and top songs">
+            </a>
+            <div class="shot-meta">
+              <div class="shot-title">artist pages</div>
+              <div class="shot-desc">Hero artist banner with quick shuffle, play, and top songs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- iOS Version & Device Compatibility Section -->
     <div class="section-block" id="compatibility">
       <div class="section-header">
         <h2 class="section-title">ios compatibility</h2>
+        <div class="clear"></div>
       </div>
       <div class="compat-list">
         <div class="compat-row">
@@ -212,6 +281,7 @@
     <div class="section-block" id="notes">
       <div class="section-header">
         <h2 class="section-title">v1.0.0 release &amp; install</h2>
+        <div class="clear"></div>
       </div>
       <div class="info-panel">
         <ul class="bullet-list">
@@ -247,6 +317,18 @@
     <div class="footer-legal">
       <p><strong>No Affiliation Disclaimer:</strong> Mumixic Legacy is an independent open-source project. It is not affiliated with, endorsed by, or connected to YouTube, Google, JioSaavn, LRCLIB, Microsoft, or Apple Inc. All trademarks belong to their respective owners.</p>
       <p>Licensed under the <a href="https://github.com/rishirishith18/MumixicLegacy/blob/main/LICENSE">MIT License</a> &middot; <a href="https://github.com/rishirishith18/MumixicLegacy">github.com/rishirishith18/MumixicLegacy</a></p>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox -->
+  <div class="shot-modal shot-modal-hidden" id="shot-modal" onclick="mcCloseShotBackdrop(event)" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="shot-modal-inner">
+      <div class="shot-modal-bar">
+        <span class="shot-modal-title" id="shot-modal-title">screenshot</span>
+        <button type="button" class="shot-modal-close" onclick="mcCloseShot()" aria-label="Close preview">&times;</button>
+        <div class="clear"></div>
+      </div>
+      <img class="shot-modal-img" id="shot-modal-img" src="" alt="">
     </div>
   </div>
 

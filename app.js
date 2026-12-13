@@ -80,5 +80,47 @@
     } catch (netErr) {}
   }
 
+  window.mcOpenShot = function (linkEl, titleText) {
+    var modal = document.getElementById("shot-modal");
+    var modalImg = document.getElementById("shot-modal-img");
+    var modalTitle = document.getElementById("shot-modal-title");
+    if (!modal || !modalImg || !linkEl) return true;
+    var thumb = linkEl.getElementsByTagName("img")[0];
+    modalImg.src = linkEl.getAttribute("href");
+    modalImg.alt = thumb ? thumb.alt : (titleText || "Screenshot");
+    if (modalTitle) {
+      modalTitle.innerHTML = titleText || "screenshot";
+    }
+    modal.className = "shot-modal";
+    return false;
+  };
+
+  window.mcCloseShot = function () {
+    var modal = document.getElementById("shot-modal");
+    var modalImg = document.getElementById("shot-modal-img");
+    if (modal) {
+      modal.className = "shot-modal shot-modal-hidden";
+    }
+    if (modalImg) {
+      modalImg.src = "";
+    }
+  };
+
+  window.mcCloseShotBackdrop = function (ev) {
+    var e = ev || window.event;
+    var target = e ? (e.target || e.srcElement) : null;
+    if (target && target.id === "shot-modal") {
+      window.mcCloseShot();
+    }
+  };
+
+  if (document.addEventListener) {
+    document.addEventListener("keydown", function (ev) {
+      if (ev && ev.keyCode === 27) {
+        window.mcCloseShot();
+      }
+    }, false);
+  }
+
   refreshGitHubReleaseInfo();
 })();
